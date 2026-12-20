@@ -1,0 +1,6 @@
+{
+  "name": "Lumière 2027 — New Year Greeting",
+  "description": "An ultra-luxury obsidian and champagne-gold interactive New Year 2027 greeting experience featuring a cinematic velvet curtain opening, hanging 3D swinging digits, interactive golden fireworks, bilingual Kannada-English family blessings, crystal resolution jar, rising wish stars, and personalized shareable cards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

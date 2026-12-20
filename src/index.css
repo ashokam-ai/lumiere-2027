@@ -1,0 +1,242 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Cinzel", "Playfair Display", Georgia, serif;
+  --font-regal: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", "Alex Brush", "Cormorant Garamond", cursive;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-obsidian: #0a1433;
+  --color-palace: #132255;
+  --color-champagne: #f5dca0;
+  --color-gold: #e8be5a;
+  --color-gold-deep: #a5791f;
+  --color-ivory: #faf6ee;
+  --color-ivory-muted: #e3dbc7;
+}
+
+@layer base {
+  html {
+    background-color: #0b1538;
+    color: #faf6ee;
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(ellipse 85% 52% at 50% -4%, rgba(245, 207, 122, 0.28) 0%, rgba(36, 56, 132, 0.55) 42%, transparent 74%),
+      radial-gradient(ellipse 68% 54% at 14% 26%, rgba(88, 62, 178, 0.42) 0%, rgba(28, 36, 102, 0.22) 55%, transparent 78%),
+      radial-gradient(ellipse 66% 52% at 86% 42%, rgba(44, 102, 198, 0.36) 0%, rgba(34, 28, 96, 0.22) 54%, transparent 78%),
+      radial-gradient(ellipse 75% 48% at 50% 88%, rgba(114, 72, 184, 0.34) 0%, rgba(24, 38, 96, 0.3) 55%, transparent 80%),
+      linear-gradient(168deg, #0c1842 0%, #152560 32%, #1d1a52 66%, #0c163a 100%);
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #f5dca0;
+    outline-offset: 2px;
+  }
+}
+
+/* Luminous sapphire-midnight translucent glass card (zero blur overhead over live sky canvas) */
+.royal-glass {
+  background: linear-gradient(
+    155deg,
+    rgba(24, 38, 86, 0.78) 0%,
+    rgba(16, 23, 60, 0.84) 52%,
+    rgba(28, 22, 72, 0.82) 100%
+  );
+  border: 1px solid rgba(245, 207, 122, 0.36);
+  box-shadow:
+    0 24px 64px -22px rgba(4, 6, 22, 0.82),
+    inset 0 1px 0 rgba(255, 244, 212, 0.24),
+    inset 0 -1px 0 rgba(168, 206, 255, 0.14);
+}
+
+/* Dark-glass gold-foil inner card (strictly NO white/ivory paper!) */
+.dark-foil-card {
+  background: linear-gradient(
+    160deg,
+    rgba(20, 30, 70, 0.94) 0%,
+    rgba(12, 18, 46, 0.96) 58%,
+    rgba(26, 20, 62, 0.94) 100%
+  );
+  border: 1px solid rgba(245, 207, 122, 0.5);
+  box-shadow:
+    0 22px 58px -18px rgba(4, 6, 20, 0.86),
+    0 0 38px -12px rgba(245, 207, 122, 0.3),
+    inset 0 0 0 1px rgba(255, 236, 186, 0.16);
+}
+
+/* Liquid champagne gold text with subtle unified pearlescent prism sheen */
+.prism-gold-text {
+  background: linear-gradient(
+    105deg,
+    #fff7e2 0%,
+    #f3cf7a 26%,
+    #f6dfe6 46%,
+    #f2cb6e 66%,
+    #dce8ff 84%,
+    #d4a33b 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(232, 190, 90, 0.56) 50%,
+    transparent 100%
+  );
+}
+
+/* Typewriter cursor blink */
+@keyframes caretBlink {
+  0%, 48% {
+    opacity: 1;
+  }
+  52%, 100% {
+    opacity: 0;
+  }
+}
+
+.caret-blink {
+  animation: caretBlink 0.9s steps(1) infinite;
+}
+
+/* Card reveal animation */
+@keyframes cardReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card-reveal {
+  animation: cardReveal 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Floating sky wish phrase */
+@keyframes skyCaption {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.94);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -8px) scale(1);
+  }
+  85% {
+    opacity: 0.92;
+    transform: translate(-50%, -28px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -46px) scale(0.97);
+  }
+}
+
+.sky-caption {
+  animation: skyCaption 2.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* === 3D Celestial Gold Chrono-Dial === */
+.chrono-medallion {
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 248, 224, 0.22) 0%, rgba(245, 207, 122, 0.09) 24%, transparent 56%),
+    radial-gradient(circle at 50% 62%, rgba(28, 44, 108, 0.72) 0%, rgba(12, 20, 56, 0.92) 68%, rgba(8, 13, 38, 0.96) 100%);
+  box-shadow:
+    0 18px 42px -12px rgba(3, 6, 20, 0.92),
+    0 0 28px -8px rgba(245, 207, 122, 0.32),
+    inset 0 2px 5px rgba(255, 244, 212, 0.34),
+    inset 0 -8px 18px rgba(6, 10, 28, 0.82),
+    inset 0 0 0 1px rgba(245, 207, 122, 0.38);
+}
+
+.chrono-number-glow {
+  text-shadow:
+    0 0 16px rgba(245, 207, 122, 0.56),
+    0 2px 6px rgba(4, 8, 24, 0.85);
+}
+
+@keyframes chronoOrbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes chronoOrbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.chrono-orbit-cw {
+  animation: chronoOrbitSlow 28s linear infinite;
+}
+
+.chrono-orbit-ccw {
+  animation: chronoOrbitReverse 42s linear infinite;
+}
+
+@keyframes chronoTickWave {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.78;
+  }
+  100% {
+    transform: scale(1.16);
+    opacity: 0;
+  }
+}
+
+.chrono-tick-wave {
+  animation: chronoTickWave 0.92s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes chronoDigitChime {
+  0% {
+    transform: scale(1.075);
+    filter: brightness(1.24);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+.chrono-digit-chime {
+  animation: chronoDigitChime 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret-blink,
+  .sky-caption,
+  .chrono-orbit-cw,
+  .chrono-orbit-ccw,
+  .chrono-tick-wave,
+  .chrono-digit-chime {
+    animation: none !important;
+  }
+}
